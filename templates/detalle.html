@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block titulo %}{{ publicacion.titulo }} — Publicaciones{% endblock titulo %}
+
+{% block contenido %}
+<section class="pagina">
+    <article class="tarjeta detalle">
+        <h2 class="tarjeta-titulo">{{ publicacion.titulo }}</h2>
+        <p class="meta">
+            Por <strong>{{ publicacion.autor }}</strong> · Publicada el {{ publicacion.fecha_creacion }}
+            {% if publicacion.fecha_actualizacion != publicacion.fecha_creacion %}
+                · Última edición el {{ publicacion.fecha_actualizacion }}
+            {% endif %}
+        </p>
+        <p class="chips"><span class="chip">{{ publicacion.etiqueta }}</span></p>
+        <div class="contenido">
+            <p>{{ publicacion.contenido }}</p>
+        </div>
+        <div class="tarjeta-acciones">
+            <a class="boton suave" href="/">Volver al listado</a>
+            <a class="boton primario" href="/publicaciones/{{ publicacion.id }}/editar">Editar</a>
+            <form class="en-linea" method="post" action="/publicaciones/{{ publicacion.id }}/eliminar"
+                  onsubmit="return confirm('¿Seguro que quieres eliminar la publicación y sus comentarios?');">
+                <button type="submit" class="boton peligro">Eliminar</button>
+            </form>
+        </div>
+    </article>
+
+    <article class="tarjeta">
+        <h3 class="titulo-seccion">Comentarios ({{ comentarios | length }})</h3>
+
+        {% if hay_comentarios %}
+            <ul class="lista-comentarios">
+                {% for comentario in comentarios %}
+                <li class="comentario">
+                    <p class="meta">Por <strong>{{ comentario.autor }}</strong> · {{ comentario.fecha_creacion }}</p>
+                    <p class="texto-comentario">{{ comentario.texto }}</p>
+                    <form class="en-linea" method="post" action="/comentarios/{{ comentario.id }}/eliminar"
+                          onsubmit="return confirm('¿Eliminar este comentario?');">
+                        <input type="hidden" name="id_publicacion" value="{{ publicacion.id }}">
+                        <button type="submit" class="boton mini peligro">Eliminar comentario</button>
+                    </form>
+                </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="vacio-tabla">Todavía no hay comentarios. Sé el primero en comentar.</p>
+        {% endif %}
+
+        <h3 class="titulo-seccion">Nuevo comentario</h3>
+        <form class="formulario" method="post" action="/publicaciones/{{ publicacion.id }}/comentarios">
+            <div class="campo">
+                <label for="usuario">Autor (tabla usuarios)</label>
+                <select id="usuario" name="id_usuario" required>
+                    {% for u in usuarios %}
+                    <option value="{{ u.id }}">{{ u.nombre }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="campo">
+                <label for="texto">Comentario</label>
+                <textarea id="texto" name="texto" rows="3" required
+                          placeholder="Escribe tu comentario..."></textarea>
+            </div>
+            <div class="acciones-formulario">
+                <button type="submit" class="boton primario">Publicar comentario</button>
+            </div>
+        </form>
+    </article>
+</section>
+{% endblock contenido %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block titulo %}Listado — Publicaciones{% endblock titulo %}
+
+{% block contenido %}
+<section class="pagina">
+    <div class="pagina-cabecera">
+        <h2>Listado de publicaciones</h2>
+        <a class="boton primario" href="/publicaciones/nueva">Nueva publicación</a>
+    </div>
+
+    {% if hay_publicaciones %}
+        <ul class="lista-publicaciones">
+            {% for publicacion in publicaciones %}
+            <li class="tarjeta">
+                <div class="tarjeta-cuerpo">
+                    <h3 class="tarjeta-titulo">
+                        <a href="/publicaciones/{{ publicacion.id }}">{{ publicacion.titulo }}</a>
+                    </h3>
+                    <p class="meta">
+                        Por <strong>{{ publicacion.autor }}</strong> · {{ publicacion.fecha_creacion }}
+                        {% if publicacion.fecha_actualizacion != publicacion.fecha_creacion %}
+                            · <span class="etiqueta">editada el {{ publicacion.fecha_actualizacion }}</span>
+                        {% endif %}
+                    </p>
+                    <p class="resumen">{{ publicacion.contenido | truncate(length=160) }}</p>
+                    <p class="chips">
+                        <span class="chip">{{ publicacion.etiqueta }}</span>
+                        <span class="chip">{{ publicacion.total_comentarios }} comentarios</span>
+                    </p>
+                </div>
+                <div class="tarjeta-acciones">
+                    <a class="boton suave" href="/publicaciones/{{ publicacion.id }}">Ver</a>
+                    <a class="boton suave" href="/publicaciones/{{ publicacion.id }}/editar">Editar</a>
+                    <form class="en-linea" method="post" action="/publicaciones/{{ publicacion.id }}/eliminar"
+                          onsubmit="return confirm('¿Seguro que quieres eliminar la publicación y sus comentarios?');">
+                        <button type="submit" class="boton peligro">Eliminar</button>
+                    </form>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <div class="estado-vacio">
+            <h3>Aún no hay publicaciones</h3>
+            <p>Crea la primera desde el formulario de nueva publicación.</p>
+            <a class="boton primario" href="/publicaciones/nueva">Crear la primera</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock contenido %}

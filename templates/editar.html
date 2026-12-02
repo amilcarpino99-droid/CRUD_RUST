@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block titulo %}Editar — Publicaciones{% endblock titulo %}
+
+{% block contenido %}
+<section class="pagina estrecha">
+    <h2>Editar publicación</h2>
+    <p class="meta">
+        Creada el {{ publicacion.fecha_creacion }} · Última edición el {{ publicacion.fecha_actualizacion }}
+    </p>
+
+    <form class="formulario" method="post" action="/publicaciones/{{ publicacion.id }}/editar">
+        <div class="campo">
+            <label for="titulo">Título</label>
+            <input id="titulo" name="titulo" type="text" maxlength="150" required
+                   value="{{ publicacion.titulo }}">
+        </div>
+        <div class="campo">
+            <label for="usuario">Autor (tabla usuarios)</label>
+            <select id="usuario" name="id_usuario" required>
+                {% for u in usuarios %}
+                <option value="{{ u.id }}" {% if u.id == publicacion.id_usuario %}selected{% endif %}>{{ u.nombre }} — {{ u.email }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="campo">
+            <label for="etiqueta">Etiqueta (tabla etiquetas)</label>
+            <select id="etiqueta" name="id_etiqueta" required>
+                {% for e in etiquetas %}
+                <option value="{{ e.id }}" {% if e.id == publicacion.id_etiqueta %}selected{% endif %}>{{ e.nombre }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="campo">
+            <label for="contenido">Contenido</label>
+            <textarea id="contenido" name="contenido" rows="9" required>{{ publicacion.contenido }}</textarea>
+        </div>
+        <div class="acciones-formulario">
+            <a class="boton suave" href="/publicaciones/{{ publicacion.id }}">Cancelar</a>
+            <button type="submit" class="boton primario">Guardar cambios</button>
+        </div>
+    </form>
+</section>
+{% endblock contenido %}

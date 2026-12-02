@@ -1,0 +1,23 @@
+[package]
+name = "crud_publicaciones"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+description = "CRUD de publicaciones en Rust con base de datos NoSQL embebida (redb, 4 tablas) y plantillas Tera"
+
+[dependencies]
+# Framework web ligero y estándar
+axum = "0.8"
+# Runtime asíncrono requerido por Axum
+tokio = { version = "1", features = ["full"] }
+# Servir archivos estáticos (CSS) desde la carpeta static/
+tower-http = { version = "0.6", features = ["fs"] }
+# Motor de plantillas sencillo (layout + parciales)
+tera = "1"
+# Serialización/deserialización de los documentos JSON guardados en redb
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Base de datos NoSQL embebida (clave-valor): sin servidor externo ni configuración
+redb = "2"
+# Formato de fechas legible para los registros
+chrono = "0.4"

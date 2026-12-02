@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block titulo %}Nueva publicación — Publicaciones{% endblock titulo %}
+
+{% block contenido %}
+<section class="pagina estrecha">
+    <h2>Nueva publicación</h2>
+    <p class="meta">Se guardará como documento JSON en la tabla <code>publicaciones</code>, con referencias a las tablas <code>usuarios</code> y <code>etiquetas</code>.</p>
+
+    <form class="formulario" method="post" action="/publicaciones">
+        <div class="campo">
+            <label for="titulo">Título</label>
+            <input id="titulo" name="titulo" type="text" maxlength="150" required
+                   placeholder="Ej.: Mi primera publicación">
+        </div>
+        <div class="campo">
+            <label for="usuario">Autor (tabla usuarios)</label>
+            <select id="usuario" name="id_usuario" required>
+                {% for u in usuarios %}
+                <option value="{{ u.id }}">{{ u.nombre }} — {{ u.email }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="campo">
+            <label for="etiqueta">Etiqueta (tabla etiquetas)</label>
+            <select id="etiqueta" name="id_etiqueta" required>
+                {% for e in etiquetas %}
+                <option value="{{ e.id }}">{{ e.nombre }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="campo">
+            <label for="contenido">Contenido</label>
+            <textarea id="contenido" name="contenido" rows="9" required
+                      placeholder="Escribe aquí el contenido de la publicación..."></textarea>
+        </div>
+        <div class="acciones-formulario">
+            <a class="boton suave" href="/">Cancelar</a>
+            <button type="submit" class="boton primario">Guardar publicación</button>
+        </div>
+    </form>
+</section>
+{% endblock contenido %}

@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block titulo %}Tablas de la base de datos — Publicaciones{% endblock titulo %}
+
+{% block contenido %}
+<section class="pagina">
+    <div class="pagina-cabecera">
+        <h2>Base de datos embebida: <code>datos.redb</code></h2>
+        <span class="contador">{{ total_registros }} registros en total</span>
+    </div>
+
+    <div class="nota-tablas">
+        <p><strong>Dónde están las tablas:</strong> las 4 tablas viven dentro del archivo
+        <code>datos.redb</code> (en la raíz del proyecto, formato binario de redb).
+        Cada una está definida en <code>src/bd.rs</code> como una constante
+        <code>TableDefinition</code>. Aquí puedes ver su contenido actual como
+        documentos JSON.</p>
+    </div>
+
+    <article class="tarjeta tabla-tarjeta">
+        <div class="tabla-cabecera">
+            <h3>TABLA_USUARIOS &middot; &quot;usuarios&quot;</h3>
+            <span class="contador">{{ total_usuarios }} registros</span>
+        </div>
+        <p class="meta">Constante: <code>const TABLA_USUARIOS: TableDefinition&lt;&amp;str, &amp;str&gt; = TableDefinition::new("usuarios")</code> &middot; src/bd.rs</p>
+        <p class="meta">Autores de las publicaciones y de los comentarios. Referenciada por <code>id_usuario</code>.</p>
+        {% if hay_usuarios %}
+            {% for documento in usuarios_json %}<pre class="pre-json">{{ documento }}</pre>{% endfor %}
+        {% else %}
+            <p class="vacio-tabla">Sin registros.</p>
+        {% endif %}
+    </article>
+
+    <article class="tarjeta tabla-tarjeta">
+        <div class="tabla-cabecera">
+            <h3>TABLA_ETIQUETAS &middot; &quot;etiquetas&quot;</h3>
+            <span class="contador">{{ total_etiquetas }} registros</span>
+        </div>
+        <p class="meta">Constante: <code>const TABLA_ETIQUETAS: TableDefinition&lt;&amp;str, &amp;str&gt; = TableDefinition::new("etiquetas")</code> &middot; src/bd.rs</p>
+        <p class="meta">Temas que se asignan a las publicaciones. Referenciada por <code>id_etiqueta</code>.</p>
+        {% if hay_etiquetas %}
+            {% for documento in etiquetas_json %}<pre class="pre-json">{{ documento }}</pre>{% endfor %}
+        {% else %}
+            <p class="vacio-tabla">Sin registros.</p>
+        {% endif %}
+    </article>
+
+    <article class="tarjeta tabla-tarjeta">
+        <div class="tabla-cabecera">
+            <h3>TABLA_PUBLICACIONES &middot; &quot;publicaciones&quot;</h3>
+            <span class="contador">{{ total_publicaciones }} registros</span>
+        </div>
+        <p class="meta">Constante: <code>const TABLA_PUBLICACIONES: TableDefinition&lt;&amp;str, &amp;str&gt; = TableDefinition::new("publicaciones")</code> &middot; src/bd.rs</p>
+        <p class="meta">Las entradas del CRUD. Referencian a <code>usuarios</code> (autor) y <code>etiquetas</code>.</p>
+        {% if hay_publicaciones %}
+            {% for documento in publicaciones_json %}<pre class="pre-json">{{ documento }}</pre>{% endfor %}
+        {% else %}
+            <p class="vacio-tabla">Sin registros.</p>
+        {% endif %}
+    </article>
+
+    <article class="tarjeta tabla-tarjeta">
+        <div class="tabla-cabecera">
+            <h3>TABLA_COMENTARIOS &middot; &quot;comentarios&quot;</h3>
+            <span class="contador">{{ total_comentarios }} registros</span>
+        </div>
+        <p class="meta">Constante: <code>const TABLA_COMENTARIOS: TableDefinition&lt;&amp;str, &amp;str&gt; = TableDefinition::new("comentarios")</code> &middot; src/bd.rs</p>
+        <p class="meta">Comentarios de cada publicación. Referencian a <code>publicaciones</code> y <code>usuarios</code>.</p>
+        {% if hay_comentarios %}
+            {% for documento in comentarios_json %}<pre class="pre-json">{{ documento }}</pre>{% endfor %}
+        {% else %}
+            <p class="vacio-tabla">Sin registros.</p>
+        {% endif %}
+    </article>
+</section>
+{% endblock contenido %}
